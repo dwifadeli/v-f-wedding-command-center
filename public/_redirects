@@ -1,0 +1,4 @@
+# _redirects for Cloudflare Pages SPA routing fallback
+# All routes fall back to index.html for client-side routing
+
+/*    /index.html   200

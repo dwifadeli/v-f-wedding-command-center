@@ -1,0 +1,25 @@
+# Cloudflare Pages configuration
+# V + F | Wedding Command Center
+#
+# See docs/DEPLOYMENT.md for deployment instructions.
+
+[build]
+command = "npm run build"
+functions = ""
+publish = "dist"
+
+[env]
+# Environment variables are set in the Cloudflare Pages dashboard.
+# Public variables (safe for browser):
+#   VITE_APP_NAME, VITE_APP_ENV, VITE_APP_URL,
+#   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY,
+#   VITE_ENABLE_REALTIME, VITE_ENABLE_ACTIVITY_LOG,
+#   VITE_ENABLE_FILE_UPLOAD, VITE_MAX_UPLOAD_SIZE_MB
+#
+# Server-only / privileged variables (NEVER in browser):
+#   SUPABASE_SECRET_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_DB_URL
+#   (configured via Pages dashboard -> Settings -> Environment variables)
+
+[deploy]
+# Use the default free Cloudflare subdomain (no custom domain required)
+# Project is deployed to: <project-name>.pages.dev
