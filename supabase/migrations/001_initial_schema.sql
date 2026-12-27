@@ -136,7 +136,30 @@ create table public.budget_categories (
 );
 
 -- -------------------------------------------------------
--- 8. budget_transactions — budget transactions
+-- 8. vendors — wedding vendors
+-- -------------------------------------------------------
+create table public.vendors (
+  id uuid not null default gen_random_uuid() primary key,
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  name text not null,
+  category text,
+  contact_person text,
+  email text,
+  phone text,
+  address text,
+  website text,
+  notes text,
+  rating integer check (rating >= 0 and rating <= 5),
+  status text not null default 'prospect' check (status in ('prospect', 'contacted', 'hired', 'completed', 'rejected')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  created_by uuid references auth.users(id),
+  updated_by uuid references auth.users(id),
+  deleted_at timestamptz
+);
+
+-- -------------------------------------------------------
+-- 9. budget_transactions — budget transactions
 -- -------------------------------------------------------
 create table public.budget_transactions (
   id uuid not null default gen_random_uuid() primary key,
@@ -158,7 +181,7 @@ create table public.budget_transactions (
 );
 
 -- -------------------------------------------------------
--- 9. payments — payment records
+-- 10. payments — payment records
 -- -------------------------------------------------------
 create table public.payments (
   id uuid not null default gen_random_uuid() primary key,
@@ -173,29 +196,6 @@ create table public.payments (
   payment_method text,
   reference text,
   receipt_url text,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  created_by uuid references auth.users(id),
-  updated_by uuid references auth.users(id),
-  deleted_at timestamptz
-);
-
--- -------------------------------------------------------
--- 10. vendors — wedding vendors
--- -------------------------------------------------------
-create table public.vendors (
-  id uuid not null default gen_random_uuid() primary key,
-  workspace_id uuid not null references public.workspaces(id) on delete cascade,
-  name text not null,
-  category text,
-  contact_person text,
-  email text,
-  phone text,
-  address text,
-  website text,
-  notes text,
-  rating integer check (rating >= 0 and rating <= 5),
-  status text not null default 'prospect' check (status in ('prospect', 'contacted', 'hired', 'completed', 'rejected')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   created_by uuid references auth.users(id),
@@ -614,7 +614,7 @@ create policy "users can view own profile"
   using (auth.uid() = user_id);
 
 create policy "users can update own profile"
-  on public.workspaces for update
+  on public.profiles for update
   using (auth.uid() = user_id);
 
 -- Workspaces: members can view workspaces they belong to

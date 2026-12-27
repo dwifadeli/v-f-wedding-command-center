@@ -48,7 +48,8 @@ begin
       end),
       (select workspace_id from public.workspace_members wm where wm.user_id = auth.uid() limit 1)
     ),
-    tg_relname || ':' || coalesce(new.id, old.id),
+    tg_relname,
+    coalesce(new.id, old.id),
     case tg_op
       when 'INSERT' then 'CREATE'
       when 'UPDATE' then 'UPDATE'
@@ -101,7 +102,7 @@ begin
     ) values (
       old.workspace_id,
       tg_relname,
-      tg_relname || ':' || old.id,
+      old.id,
       'RESTORE',
       auth.uid(),
       '{"deleted_at": null}',
